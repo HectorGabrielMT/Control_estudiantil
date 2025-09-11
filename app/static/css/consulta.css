@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Poppins', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #343a40;
+}
+.form-container {
+    max-width: 900px; /* Contenedor para el formulario de búsqueda */
+    margin: 0 auto;
+}
+.table-container {
+    max-width: 1200px; /* Contenedor para la tabla de resultados */
+    margin: 0 auto;
+}
+.card {
+    border-radius: 0.75rem;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+}
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1.5rem 2rem;
+    font-weight: 600;
+    color: #212529;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+}
+.card-header h2 {
+    margin-bottom: 0;
+    font-size: 1.4rem;
+}
+.form-label {
+    font-weight: 500;
+    color: #495057;
+}
+.form-control {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+}
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    border-radius: 0.6rem;
+    padding: 0.8rem 1.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+    transform: translateY(-1px);
+}
+.main-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #585858ff;
+    margin-bottom: 1rem;
+}
+.main-subtitle {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin-bottom: 3rem;
+}
+.icon-section-header {
+    margin-right: 0.75rem;
+    color: #0d6efd;
+}
+.back-to-home-btn {
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    color: #495057;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+.back-to-home-btn:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+.back-to-home-btn .bi {
+    font-size: 1.25rem;
+    margin-right: 0.5rem;
+}
+.table {
+    --bs-table-padding-y: 1rem;
+}
+.table thead th {
+    border-bottom: 2px solid #dee2e6;
+    vertical-align: middle;
+    text-align: center;
+    padding: 1rem;
+}
+.table-dark {
+    --bs-table-bg: #212529;
+    --bs-table-color: #fff;
+}
+.action-icon {
+    font-size: 1.25rem;
+    transition: color 0.2s ease-in-out;
+    margin: 0 0.5rem;
+}
+.action-icon.edit-icon:hover {
+    color: #0d6efd;
+}
+.action-icon.delete-icon:hover {
+    color: #dc3545;
+}
+.text-center-cell {
+    text-align: center;
+    vertical-align: middle;
+}

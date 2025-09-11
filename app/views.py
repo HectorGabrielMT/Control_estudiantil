@@ -15,12 +15,36 @@ from django.utils.dateparse import parse_date
 
 from .models import tbl_Persona, tbl_Inscripcion, tbl_Salud, tbl_Parentesco
 
+from django.contrib.auth.decorators import login_required
+
+from django.contrib.auth import authenticate, login, logout
+
+def autenticacion(request):
+    if request.method == 'POST':
+        username = request.POST['usuario']
+        password = request.POST['clave']
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect('inicio') 
+        else:
+            messages.error(request, 'Credenciales inválidas. Intenta de nuevo.')
+
+    return render(request, 'login.html')
 
 
+def cerrar_sesion(request):
+    logout(request)
+    return redirect('login') 
+
+
+
+@login_required
 def inicio(request):
     return render(request, 'inicio.html')
 
-
+@login_required
 def registrar(request):
     if request.method == 'POST':
         form_data = {k: v for k, v in request.POST.items()}
@@ -238,8 +262,7 @@ def registrar(request):
 
     return render(request, 'registro.html')
 
-
-
+@login_required
 def consultar(request):
 
     # 📥 Obtener parámetros de búsqueda desde la URL
@@ -287,8 +310,7 @@ def consultar(request):
         'cedula_representante': filtro_cedula_representante
     })
 
-
-
+@login_required
 def editar_alumno_completo(request, alumno_id):
     alumno_obj = get_object_or_404(tbl_Persona, id=alumno_id)
     inscripcion_obj = tbl_Inscripcion.objects.filter(id_alumno=alumno_obj).first()
@@ -508,8 +530,7 @@ def editar_alumno_completo(request, alumno_id):
         'familiares_json': familiares_json
     })
 
-
-
+@login_required
 def eliminar_alumno(request, alumno_id):
     alumno = get_object_or_404(tbl_Persona, id=alumno_id)
 
@@ -518,8 +539,7 @@ def eliminar_alumno(request, alumno_id):
 
     return redirect('consultar')
 
-
-
+@login_required
 def reporte(request):
     """
     Genera un reporte de inscripciones filtrando por múltiples criterios:
